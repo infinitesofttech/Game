@@ -66,6 +66,7 @@ REST_FRAMEWORK = {
 SIMPLE_JWT = {"ACCESS_TOKEN_LIFETIME": timedelta(minutes=30), "REFRESH_TOKEN_LIFETIME": timedelta(days=30)}
 
 if not DEBUG:
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")  # the host terminates HTTPS in front of Django
     SECURE_SSL_REDIRECT = True
     SECURE_HSTS_SECONDS = 3600  # raise once HTTPS is confirmed working
     SESSION_COOKIE_SECURE = CSRF_COOKIE_SECURE = True

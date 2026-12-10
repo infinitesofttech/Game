@@ -17,3 +17,4 @@ backend/static/
 *.json.key
 service-account*.json
 backend/db.sqlite3-*
+deploy/

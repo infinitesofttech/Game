@@ -1,6 +1,8 @@
-// Where the REST API lives. This is the only line to change when the server moves.
-// While developing: the same computer that served this page, port 8000.
-// Published or packaged app: put the full address, e.g. "https://yourname.pythonanywhere.com"
+// Where the REST API lives.
+// On your own computer (game served on port 5173) it uses the local server; everywhere else,
+// including the Android app, it uses the live one.
 var PKC_CONFIG = {
-  API_URL: location.protocol.indexOf("http") === 0 ? location.protocol + "//" + location.hostname + ":8000" : ""
+  API_URL: location.protocol.indexOf("http") !== 0 ? "" :
+    location.port === "5173" ? location.protocol + "//" + location.hostname + ":8000" :
+    "https://patangkapo.pythonanywhere.com"
 };
