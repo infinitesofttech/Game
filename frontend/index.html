@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Patang Kapo Che</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css">
+</head><body>
+<div id="stage">
+<canvas id="cv"></canvas>
+
+<div id="hud" class="screen">
+  <div id="coinPill" class="pill"><div class="coin">$</div><span id="hudCoins">0</span></div>
+  <div id="hp"><u id="hpP"></u><span>❤️</span></div>
+  <div id="kills"></div><div id="tens"><u id="tensP"></u></div><div id="tensT"></div>
+  <div id="hudinfo"></div>
+  <button id="pausebtn">II</button>
+  <button id="bHelp">?</button>
+  <div id="howto"><div class="box"><h3 id="hwT"></h3><div class="cards">
+    <div><i>👇</i><b id="hw1"></b><small id="hw1s"></small></div><div><i>👆</i><b id="hw2"></b><small id="hw2s"></small></div><div><i>☝️</i><b id="hw3"></b><small id="hw3s"></small></div>
+  </div><p id="hw4s"></p><button id="hwOk" class="green">OK</button></div></div>
+  <div id="toast"></div><div id="tip"></div>
+</div>
+
+<div id="splash" class="screen bg"><h1 id="spT"></h1><div class="sub" id="spS"></div><div class="bar"><i id="spBar"></i></div></div>
+
+<div id="login" class="screen bg"><button class="xbtn" id="lgX">✖</button><h1 id="lgT"></h1>
+  <input type="text" id="lgUser" maxlength="30" autocomplete="username">
+  <input type="password" id="lgPass" maxlength="64" autocomplete="current-password">
+  <div class="row"><button class="gold" id="bLogin"></button><button id="bReg"></button></div>
+  <div class="msg" id="lgMsg"></div>
+  <button class="green wide" id="bGuest"></button>
+  <div class="hint" id="lgH"></div></div>
+
+<div id="profile" class="screen bg"><h2 id="pfT"></h2>
+  <input type="text" id="pfName" maxlength="20">
+  <div class="row" id="pfAv"></div>
+  <select id="pfCountry"><option>India</option><option>Brazil</option><option>USA</option><option>UK</option><option>Other</option></select>
+  <button class="gold big" id="pfGo"></button></div>
+
+<div id="home" class="screen bg">
+  <button class="ico" id="bSet">⚙</button><button id="bAccount"></button>
+  <div id="logo"><canvas id="logoKite" width="160" height="160"></canvas><h1 id="tTitle"></h1><div class="sub" id="tSub"></div></div>
+  <button class="slant" id="bPlay"><span id="tFest"></span></button>
+  <button class="slant g" id="bMulti"><span id="tMulti"></span></button>
+  <div class="row" style="margin-top:3cqmin"><button id="bShop"></button><button id="bMis"></button><button id="bBoard"></button><button id="bFriends"></button></div>
+  <div class="pill"><div class="coin">$</div><span id="coins"></span></div>
+  <div class="hint" id="status"></div><div id="flags"><button data-l="0">EN</button><button data-l="1">हिं</button><button data-l="2">ગુ</button></div></div>
+
+<div id="stages" class="screen dark"><button class="xbtn" id="sgX">✖</button><h2 id="sgT" style="margin-top:3cqmin"></h2><div id="stGrid"></div></div>
+
+<div id="mode" class="screen bg"><button class="back" id="mdBack"></button><h2 id="mdT"></h2><div class="row" id="mdTiles"></div></div>
+
+<div id="setup" class="screen dark"><div class="ttl" id="suT"></div><button class="xbtn" id="suBack">✖</button>
+  <div id="gear"><div id="suKites"></div><div id="suStrings"></div></div>
+  <button class="gold" id="suGo"></button></div>
+
+<div id="shop" class="screen bg"><button class="back" id="shopBack"></button><h2 id="shopT"></h2><div class="msg" id="shopMsg"></div><div class="list" id="shopList"></div></div>
+<div id="mis" class="screen bg"><button class="back" id="misBack"></button><h2 id="misT"></h2><div class="msg" id="misMsg"></div><div class="list" id="misList"></div></div>
+<div id="board" class="screen bg"><button class="back" id="bdBack"></button><h2 id="bdT"></h2><div class="msg" id="bdMsg"></div><div class="list" id="bdList"></div></div>
+<div id="friends" class="screen bg"><button class="back" id="frBack"></button><h2 id="frT"></h2><div class="card" style="width:70%"><div><b id="frB"></b><small id="frS"></small></div></div><button class="gold big" id="frGo"></button></div>
+
+<div id="online" class="screen bg"><button class="back" id="olBack"></button><h2 id="olT"></h2><div class="msg" id="olMsg"></div>
+  <div id="olStart" class="col"><button class="gold big" id="olQuick"></button><button class="green wide" id="olCreate"></button>
+   <input type="text" id="olIn" maxlength="5" autocomplete="off"><button class="wide" id="olJoin"></button></div>
+  <div id="olRoom" class="col"><div id="olCode"></div><button id="olShare"></button><div class="list" id="olList"></div><div class="sub" id="olWait"></div><button id="olGo"></button><button id="olLeave"></button></div></div>
+
+<div id="settings" class="screen bg"><button class="back" id="stBack"></button><h2 id="stT"></h2>
+  <div class="card" style="width:66%"><b id="stSens"></b><input type="range" id="sens" min="0.5" max="2" step="0.1" style="width:50%"></div>
+  <div class="card" style="width:66%"><b id="stSfx"></b><button id="tgSfx"></button></div>
+  <div class="card" style="width:66%"><b id="stMus"></b><button id="tgMus"></button></div>
+  <div class="card" style="width:66%"><b id="stGfx"></b><button id="tgGfx"></button></div>
+  <div class="card" style="width:66%"><b id="stLang"></b><button id="langBtn"></button></div>
+  <div class="card" style="width:66%"><b id="stRot"></b><button id="bRotH"></button></div>
+  <div class="hint" style="width:90%;text-align:center">Photos and sounds from Wikimedia Commons, edited. Photos: Ninara CC BY 2.0 · Vyacheslav Argenberg CC BY 4.0 · Alexandre Ultré CC BY-SA 3.0 · Magioladitis CC BY-SA 4.0 · 多多123 CC BY 4.0 · Everhard van Eimeren CC BY-SA 4.0 · Jitendra Parande (public domain) · Marsmux CC BY-SA 4.0 · VasenkaPhotography CC BY 2.0 · apurv pant CC BY-SA 4.0. Sounds: Satyam Vishwakarma CC BY-SA 4.0 · MayankSingh33 CC BY-SA 4.0 · SchlurcherBot CC BY-SA 4.0 · stephan, starlite (public domain)</div></div>
+
+<div id="pause" class="screen bg"><h1 id="pT"></h1><button class="gold big" id="bResume"></button><button id="bRestart"></button><button id="bQuit"></button></div>
+<div id="loading" class="screen bg"><h1 id="ldN"></h1><div class="sub" id="ldG"></div><h2 id="ldT"></h2><div class="bar"><i id="ldBar"></i></div></div>
+<div id="result" class="screen bg"><h1 id="rT"></h1><div class="sub" id="rSub"></div><div class="tiles" id="rStats"></div><div class="res" id="rBody"></div>
+  <div class="row"><button class="gold" id="bRe"></button><button id="bHome"></button></div></div>
+</div>
+
+<script src="config.js"></script>
+<script src="js/core.js"></script>
+<script src="js/api.js"></script>
+<script src="js/game.js"></script>
+<script src="js/backdrop.js"></script>
+<script src="js/render.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/input.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body></html>

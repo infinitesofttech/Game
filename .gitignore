@@ -1,0 +1,19 @@
+# Unity
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+UserSettings/
+*.csproj
+*.sln
+# Python / Django
+__pycache__/
+*.pyc
+backend/db.sqlite3
+backend/static/
+.env
+*.json.key
+service-account*.json
+backend/db.sqlite3-*
